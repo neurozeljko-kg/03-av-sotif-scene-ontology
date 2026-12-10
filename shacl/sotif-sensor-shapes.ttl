@@ -1,0 +1,16 @@
+@prefix : <http://www.semanticweb.org/euroneuro/ontologies/2026/11/untitled-ontology-14/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:SensorPerceptionConfidenceShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf :perceptionConfidence ;
+    sh:property [
+        sh:path :perceptionConfidence ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.85 ;
+        sh:maxInclusive 1.00 ;
+        sh:maxCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "SOTIF Guardrail Violation: Sensor perceptionConfidence must be >= 0.85 to trigger causal hazard reasoning (prevents phantom emergency braking)." ;
+    ] .

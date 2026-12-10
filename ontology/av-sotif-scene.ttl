@@ -1,0 +1,538 @@
+@prefix : <http://www.semanticweb.org/euroneuro/ontologies/2026/11/untitled-ontology-14/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/euroneuro/ontologies/2026/11/untitled-ontology-14/> .
+
+<http://neurozeljko.org/ontologies/av-sotif-scene> rdf:type owl:Ontology .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#ontoclean_dependence
+:ontoclean_dependence rdf:type owl:AnnotationProperty .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#ontoclean_identity
+:ontoclean_identity rdf:type owl:AnnotationProperty .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#ontoclean_rigidity
+:ontoclean_rigidity rdf:type owl:AnnotationProperty .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#ontoclean_unity
+:ontoclean_unity rdf:type owl:AnnotationProperty .
+
+
+###  http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled
+<http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#hasCurrentWeather
+:hasCurrentWeather rdf:type owl:ObjectProperty ;
+                   rdfs:domain :EgoAutonomousVehicle ;
+                   rdfs:range :WeatherCondition .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#locatedInZone
+:locatedInZone rdf:type owl:ObjectProperty ;
+               rdfs:domain :SceneEntity ;
+               rdfs:range :RoadZone .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#operatesUnderODD
+:operatesUnderODD rdf:type owl:ObjectProperty ;
+                  rdfs:domain :EgoAutonomousVehicle ;
+                  rdfs:range :OperationalDesignDomain .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#playsSOTIFRole
+:playsSOTIFRole rdf:type owl:ObjectProperty ;
+                rdfs:domain :SceneEntity ;
+                rdfs:range :SOTIFContextualRole .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#requiresSafetyManeuver
+:requiresSafetyManeuver rdf:type owl:ObjectProperty ;
+                        rdfs:domain :EgoAutonomousVehicle ;
+                        rdfs:range :SafetyManeuver .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#spatiallyAdjacentTo
+:spatiallyAdjacentTo rdf:type owl:ObjectProperty ,
+                              owl:SymmetricProperty ;
+                     rdfs:domain :SceneEntity ;
+                     rdfs:range :SceneEntity .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#triggersSOTIFHazard
+:triggersSOTIFHazard rdf:type owl:ObjectProperty ;
+                     rdfs:domain :SceneEntity ;
+                     rdfs:range :SOTIFHazardCondition .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#lateralDistanceMeters
+:lateralDistanceMeters rdf:type owl:DatatypeProperty ,
+                                owl:FunctionalProperty ;
+                       rdfs:domain :SceneEntity ;
+                       rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#maxAllowedRainMmPerHr
+:maxAllowedRainMmPerHr rdf:type owl:DatatypeProperty ,
+                                owl:FunctionalProperty ;
+                       rdfs:domain :OperationalDesignDomain ;
+                       rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#perceptionConfidence
+:perceptionConfidence rdf:type owl:DatatypeProperty ,
+                               owl:FunctionalProperty ;
+                      rdfs:domain :SceneEntity ;
+                      rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#rainfallIntensityMmPerHr
+:rainfallIntensityMmPerHr rdf:type owl:DatatypeProperty ,
+                                   owl:FunctionalProperty ;
+                          rdfs:domain :WeatherCondition ;
+                          rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#targetSpeedLimitKmh
+:targetSpeedLimitKmh rdf:type owl:DatatypeProperty ,
+                              owl:FunctionalProperty ;
+                     rdfs:domain :SafetyManeuver ;
+                     rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#velocityMps
+:velocityMps rdf:type owl:DatatypeProperty ,
+                      owl:FunctionalProperty ;
+             rdfs:domain :DynamicTrafficParticipant ;
+             rdfs:range xsd:decimal .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#ChildPedestrian
+:ChildPedestrian rdf:type owl:Class ;
+                 rdfs:subClassOf :Pedestrian .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#DynamicTrafficParticipant
+:DynamicTrafficParticipant rdf:type owl:Class ;
+                           rdfs:subClassOf :SceneEntity ;
+                           owl:disjointWith :StaticRoadObject ;
+                           :ontoclean_dependence "-D (Independent)" ;
+                           :ontoclean_identity "+I (Carries Identity)" ;
+                           :ontoclean_rigidity "+R (Rigid Sortal)" ;
+                           :ontoclean_unity "+U (Whole)" .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#EgoAutonomousVehicle
+:EgoAutonomousVehicle rdf:type owl:Class ;
+                      rdfs:subClassOf :DynamicTrafficParticipant .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#HiddenPedestrianOcclusionHazard
+:HiddenPedestrianOcclusionHazard rdf:type owl:Class ;
+                                 rdfs:subClassOf :SOTIFHazardCondition .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#LatentHazardTriggerRole
+:LatentHazardTriggerRole rdf:type owl:Class ;
+                         rdfs:subClassOf :SOTIFContextualRole .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#MinimumRiskManeuver_SafeStop
+:MinimumRiskManeuver_SafeStop rdf:type owl:Class ;
+                              rdfs:subClassOf :SafetyManeuver .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#MovingPlayObject
+:MovingPlayObject rdf:type owl:Class ;
+                  rdfs:subClassOf :DynamicTrafficParticipant .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#NominalCruising
+:NominalCruising rdf:type owl:Class ;
+                 rdfs:subClassOf :SafetyManeuver .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#ODDOutOfBoundsSensorHazard
+:ODDOutOfBoundsSensorHazard rdf:type owl:Class ;
+                            rdfs:subClassOf :SOTIFHazardCondition .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#OperationalDesignDomain
+:OperationalDesignDomain rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#ParkedVehicle
+:ParkedVehicle rdf:type owl:Class ;
+               rdfs:subClassOf :StaticRoadObject .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#Pedestrian
+:Pedestrian rdf:type owl:Class ;
+            rdfs:subClassOf :DynamicTrafficParticipant .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#PreventiveEmergencyBraking
+:PreventiveEmergencyBraking rdf:type owl:Class ;
+                            rdfs:subClassOf :SafetyManeuver .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#RoadZone
+:RoadZone rdf:type owl:Class ;
+          rdfs:subClassOf :StaticRoadObject .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#SOTIFContextualRole
+:SOTIFContextualRole rdf:type owl:Class ;
+                     :ontoclean_dependence "+D (Scene-Dependent)" ;
+                     :ontoclean_identity "-I (Supplies No Identity)" ;
+                     :ontoclean_rigidity "~R (Anti-Rigid Role)" ;
+                     :ontoclean_unity "-U (No Intrinsic Unity)" .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#SOTIFHazardCondition
+:SOTIFHazardCondition rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#SafetyManeuver
+:SafetyManeuver rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#SceneEntity
+:SceneEntity rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#SchoolZone
+:SchoolZone rdf:type owl:Class ;
+            rdfs:subClassOf :RoadZone .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#StaticRoadObject
+:StaticRoadObject rdf:type owl:Class ;
+                  rdfs:subClassOf :SceneEntity ;
+                  :ontoclean_dependence "-D (Independent)" ;
+                  :ontoclean_identity "+I (Carries Identity)" ;
+                  :ontoclean_rigidity "+R (Rigid Sortal)" ;
+                  :ontoclean_unity "+U (Whole)" .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#VisualOcclusionRole
+:VisualOcclusionRole rdf:type owl:Class ;
+                     rdfs:subClassOf :SOTIFContextualRole .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#WeatherCondition
+:WeatherCondition rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#EgoAV_01
+:EgoAV_01 rdf:type owl:NamedIndividual ,
+                   :EgoAutonomousVehicle ;
+          :hasCurrentWeather :Weather_Frame042 ;
+          :locatedInZone :Zone_School_ElmStreet ;
+          :operatesUnderODD :UrbanDaytime_OpenODD ;
+          :velocityMps 8.3 .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#Hazard_OccludedChild_01
+:Hazard_OccludedChild_01 rdf:type owl:NamedIndividual ,
+                                  :HiddenPedestrianOcclusionHazard .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#Hazard_RainODDExceeded_01
+:Hazard_RainODDExceeded_01 rdf:type owl:NamedIndividual ,
+                                    :ODDOutOfBoundsSensorHazard .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#Maneuver_EmergencyBrake_0kmh
+:Maneuver_EmergencyBrake_0kmh rdf:type owl:NamedIndividual ,
+                                       :PreventiveEmergencyBraking ;
+                              :targetSpeedLimitKmh 0.0 .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#Maneuver_SafeStop_MRM
+:Maneuver_SafeStop_MRM rdf:type owl:NamedIndividual ,
+                                :MinimumRiskManeuver_SafeStop ;
+                       :targetSpeedLimitKmh 0.0 .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#MovingBall_01
+:MovingBall_01 rdf:type owl:NamedIndividual ,
+                        :MovingPlayObject ;
+               :locatedInZone :Zone_School_ElmStreet ;
+               :playsSOTIFRole :Role_BallHazardTrigger ;
+               :spatiallyAdjacentTo :ParkedBus_01 ;
+               :lateralDistanceMeters 1.2 ;
+               :perceptionConfidence 0.92 ;
+               :velocityMps 2.4 .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#ParkedBus_01
+:ParkedBus_01 rdf:type owl:NamedIndividual ,
+                       :ParkedVehicle ;
+              :locatedInZone :Zone_School_ElmStreet ;
+              :playsSOTIFRole :Role_BusVisualOcclusion ;
+              :perceptionConfidence 0.97 .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#Role_BallHazardTrigger
+:Role_BallHazardTrigger rdf:type owl:NamedIndividual ,
+                                 :LatentHazardTriggerRole .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#Role_BusVisualOcclusion
+:Role_BusVisualOcclusion rdf:type owl:NamedIndividual ,
+                                  :VisualOcclusionRole .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#UrbanDaytime_OpenODD
+:UrbanDaytime_OpenODD rdf:type owl:NamedIndividual ,
+                               :OperationalDesignDomain ;
+                      :maxAllowedRainMmPerHr 25.0 .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#Weather_Frame042
+:Weather_Frame042 rdf:type owl:NamedIndividual ,
+                           :WeatherCondition ;
+                  :rainfallIntensityMmPerHr 34.0 .
+
+
+###  http://neurozeljko.org/ontologies/av-sotif-scene#Zone_School_ElmStreet
+:Zone_School_ElmStreet rdf:type owl:NamedIndividual ,
+                                :SchoolZone .
+
+
+#################################################################
+#    Rules
+#################################################################
+
+:av rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:zone rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:bus rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:occ rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:ball rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:v rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:conf rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:odd rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:w rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:rain rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:maxr rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "Aktivira preventivno kocenje kada se lopta brza od 1.5 m/s pojavi pored parkiranog autobusa u skolskoj zoni." ;
+   rdfs:label "SOTIF_Rule_01_OccludedChildSchoolZone" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :EgoAutonomousVehicle ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :av
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :locatedInZone ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :av ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> :zone
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#classPredicate> :SchoolZone ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> :zone
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#classPredicate> :ParkedVehicle ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> :bus
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> :locatedInZone ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> :bus ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> :zone
+                                                                                                 ] ;
+                                                                                       rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                  rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#propertyPredicate> :playsSOTIFRole ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#argument1> :bus ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#argument2> :occ
+                                                                                                            ] ;
+                                                                                                  rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                             rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                                                                         <http://www.w3.org/2003/11/swrl#classPredicate> :VisualOcclusionRole ;
+                                                                                                                         <http://www.w3.org/2003/11/swrl#argument1> :occ
+                                                                                                                       ] ;
+                                                                                                             rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                        rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                                                                                    <http://www.w3.org/2003/11/swrl#classPredicate> :MovingPlayObject ;
+                                                                                                                                    <http://www.w3.org/2003/11/swrl#argument1> :ball
+                                                                                                                                  ] ;
+                                                                                                                        rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                                   rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                                                               <http://www.w3.org/2003/11/swrl#propertyPredicate> :spatiallyAdjacentTo ;
+                                                                                                                                               <http://www.w3.org/2003/11/swrl#argument1> :ball ;
+                                                                                                                                               <http://www.w3.org/2003/11/swrl#argument2> :bus
+                                                                                                                                             ] ;
+                                                                                                                                   rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                                              rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                                                                                                          <http://www.w3.org/2003/11/swrl#propertyPredicate> :velocityMps ;
+                                                                                                                                                          <http://www.w3.org/2003/11/swrl#argument1> :ball ;
+                                                                                                                                                          <http://www.w3.org/2003/11/swrl#argument2> :v
+                                                                                                                                                        ] ;
+                                                                                                                                              rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                                                         rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
+                                                                                                                                                                     <http://www.w3.org/2003/11/swrl#builtin> <http://www.w3.org/2003/11/swrlb#greaterThan> ;
+                                                                                                                                                                     <http://www.w3.org/2003/11/swrl#arguments> [ rdf:type rdf:List ;
+                                                                                                                                                                                                                  rdf:first :v ;
+                                                                                                                                                                                                                  rdf:rest [ rdf:type rdf:List ;
+                                                                                                                                                                                                                             rdf:first 1.5 ;
+                                                                                                                                                                                                                             rdf:rest rdf:nil
+                                                                                                                                                                                                                           ]
+                                                                                                                                                                                                                ]
+                                                                                                                                                                   ] ;
+                                                                                                                                                         rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                                                                    rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                                                                                                                                <http://www.w3.org/2003/11/swrl#propertyPredicate> :perceptionConfidence ;
+                                                                                                                                                                                <http://www.w3.org/2003/11/swrl#argument1> :ball ;
+                                                                                                                                                                                <http://www.w3.org/2003/11/swrl#argument2> :conf
+                                                                                                                                                                              ] ;
+                                                                                                                                                                    rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                                                                                               rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
+                                                                                                                                                                                           <http://www.w3.org/2003/11/swrl#builtin> <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ;
+                                                                                                                                                                                           <http://www.w3.org/2003/11/swrl#arguments> [ rdf:type rdf:List ;
+                                                                                                                                                                                                                                        rdf:first :conf ;
+                                                                                                                                                                                                                                        rdf:rest [ rdf:type rdf:List ;
+                                                                                                                                                                                                                                                   rdf:first 0.85 ;
+                                                                                                                                                                                                                                                   rdf:rest rdf:nil
+                                                                                                                                                                                                                                                 ]
+                                                                                                                                                                                                                                      ]
+                                                                                                                                                                                         ] ;
+                                                                                                                                                                               rdf:rest rdf:nil
+                                                                                                                                                                             ]
+                                                                                                                                                                  ]
+                                                                                                                                                       ]
+                                                                                                                                            ]
+                                                                                                                                 ]
+                                                                                                                      ]
+                                                                                                           ]
+                                                                                                ]
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :triggersSOTIFHazard ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :ball ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> :Hazard_OccludedChild_01
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :requiresSafetyManeuver ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :av ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> :Maneuver_EmergencyBrake_0kmh
+                                                                ] ;
+                                                      rdf:rest rdf:nil
+                                                    ]
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "Aktivira bezbedno zaustavljanje (MRM Safe Stop) kada kisa predje dozvoljeni prag OpenODD profila." ;
+   rdfs:label "SOTIF_Rule_02_OpenODDRainDegradation" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :EgoAutonomousVehicle ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :av
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :operatesUnderODD ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :av ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> :odd
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasCurrentWeather ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> :av ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> :w
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> :rainfallIntensityMmPerHr ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> :w ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> :rain
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> :maxAllowedRainMmPerHr ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> :odd ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> :maxr
+                                                                                                 ] ;
+                                                                                       rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                  rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#builtin> <http://www.w3.org/2003/11/swrlb#greaterThan> ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#arguments> ( :rain
+                                                                                                                                                           :maxr
+                                                                                                                                                         )
+                                                                                                            ] ;
+                                                                                                  rdf:rest rdf:nil
+                                                                                                ]
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> :triggersSOTIFHazard ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :w ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> :Hazard_RainODDExceeded_01
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :requiresSafetyManeuver ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :av ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> :Maneuver_SafeStop_MRM
+                                                                ] ;
+                                                      rdf:rest rdf:nil
+                                                    ]
+                                         ]
+ ] .
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

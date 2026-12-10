@@ -1,0 +1,26 @@
+PREFIX : <http://www.semanticweb.org/euroneuro/ontologies/2026/11/untitled-ontology-14/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# ---------------------------------------------------------------------------
+# Query 1: Adversarial SHACL Guardrail Stress Test (Expected: HTTP 500 Violation)
+# Simulates a low-confidence (0.41) rain-glare false positive detection.
+# ---------------------------------------------------------------------------
+# INSERT DATA {
+#     :GhostBall_FalsePositive_99 a :MovingPlayObject ;
+#         :locatedInZone :Zone_School_ElmStreet ;
+#         :spatiallyAdjacentTo :ParkedBus_01 ;
+#         :velocityMps "2.1"^^xsd:decimal ;
+#         :perceptionConfidence "0.41"^^xsd:decimal .
+# }
+
+# ---------------------------------------------------------------------------
+# Query 2: Post-Validation Sensor Telemetry Audit
+# Verifies that only high-confidence (>= 0.85) scene entities persist in GraphDB.
+# ---------------------------------------------------------------------------
+SELECT ?entity ?confidence ?zone ?role
+WHERE {
+    ?entity :perceptionConfidence ?confidence .
+    OPTIONAL { ?entity :locatedInZone ?zone . }
+    OPTIONAL { ?entity :playsSOTIFRole ?role . }
+}
+ORDER BY DESC(?confidence)
